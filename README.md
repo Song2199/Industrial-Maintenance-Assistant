@@ -42,8 +42,11 @@
 
 -   工作流编排：Dify Chatflow
 -   大语言模型：Qwen/Qwen3-8B
+-   模型供应商插件：SiliconFlow
 -   问答方案：RAG
 -   检索配置：混合检索、Rerank
+-   Embedding 模型：BAAI/bge-m3
+-   Rerank 模型：BAAI/bge-reranker-v2-m3
 -   答案核验：独立 LLM 节点
 -   文档格式：PDF、Markdown
 
@@ -86,33 +89,47 @@ F3 多轮追问中，初始答案生成曾加入检索资料未支持的建议�
 
 ## 项目文件结构
 
--   `README.md`：项目介绍与使用说明
--   `assets/workflow.png`：Dify 工作流截图
--   `docs/TEST_REPORT.md`：测试报告
+``` text
+Industrial-Maintenance-Assistant/
+├── README.md
+├── assets/
+│   └── workflow.png
+├── docs/
+│   └── TEST_REPORT.md
+└── exports/
+    └── Industrial-Maintenance-Assistant-V2.ifpkg
+```
 
-## 运行与复现说明
+## 工作流导出包
 
-当前仓库包含项目说明、工作流截图和测试报告。**目前尚未包含可直接导入的 Dify DSL 工作流配置文件**，因此不能仅凭本仓库一键复现完整工作流。
+仓库中的 `exports/Industrial-Maintenance-Assistant-V2.ifpkg` 是从 Dify 导出的应用包。
 
-复现需要准备：
+经检查，导出包包含：
 
-1.  可用的 Dify 环境；
-2.  相应模型供应商配置及模型访问权限；
-3.  本项目使用的设备说明书和参数补充资料；
-4.  Dify 工作流配置。后续导出并检查 DSL 文件后，再补充完整导入说明。
+-   `manifest.yaml`：应用包清单及文件校验信息；
+-   `app.yaml`：Dify 应用与工作流配置。
 
-请勿将 API Key、访问令牌或其他密钥提交到仓库。
+配置中包含 10 个工作流节点和 9 条节点连接，以及模型、检索和提示词配置。当前配置引用 SiliconFlow 插件、Qwen/Qwen3-8B、BAAI/bge-m3 和 BAAI/bge-reranker-v2-m3。
+
+**复现注意事项：**
+
+1.  `.ifpkg` 保存的是应用/工作流配置，不包含知识库中的原始 PDF、Markdown 文档。
+2.  导入后需要在目标 Dify 环境中安装或配置相应的 SiliconFlow 插件，并自行配置模型供应商凭据。
+3.  工作流中的知识库节点引用原 Dify 环境中的数据集 ID。迁移到其他环境时，需要导入或重新建立知识库，并在工作流中重新选择对应数据集。
+4.  导出包不包含可直接使用的 API Key。请勿将 API Key、访问令牌或其他密钥提交到仓库。
+
+因此，`.ifpkg` 为工作流迁移提供了配置基础，但在目标环境完成插件、模型凭据和知识库关联后，才可以进行完整运行验证。
 
 ## 后续改进方向
 
 -   增加非空但不相关检索结果的相关性判断；
 -   扩充设备型号、故障代码和参数类测试集；
 -   进一步约束答案生成节点只输出证据支持的内容；
--   导出并整理 Dify DSL 配置，补充可复现的部署说明；
+-   补充知识库迁移、模型供应商配置和工作流导入验证步骤；
 -   使用固定测试集持续比较检索与答案质量。
 
 ## 项目状态
 
-**当前状态：** 核心工作流已完成初步功能验收，正在完善检索相关性判断、复现材料和项目文档。
+**当前状态：** 核心工作流已完成初步功能验收，已导出 Dify 应用包，正在完善迁移复现说明与项目文档。
 
 **项目类型：** AI 应用开发 / Dify / RAG / 工业设备知识库问答
